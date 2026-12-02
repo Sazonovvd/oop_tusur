@@ -33,7 +33,12 @@ public:
     TaxPayer& operator=(const TaxPayer& other);
 
     // Деструктор
-    ~TaxPayer();
+    // LAB_4 виртуальный деструктор для коректного освобождения памяти
+    virtual ~TaxPayer();
+
+    // Вывод всех параметров на консоль
+    // LAB_4 вызыв print() через указатель на базовый класс
+    virtual print() const;
 
     // Селекторы (константные методы)
     const char* getInn() const;
@@ -54,9 +59,6 @@ public:
 
     // LAB_3: Добавление дохода ПОСЛЕ вычета налога (обратный расчет)
     void addIncomeAfterTax(double netAmount);
-
-    // Вывод всех параметров на консоль
-    void print() const;
 }; 
 
 // LAB_3: перегрузка operator>>
